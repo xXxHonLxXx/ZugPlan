@@ -1,8 +1,9 @@
 HONL · Zugplaner für GitHub Pages
 
-1. Entpacke dieses ZIP.
-2. Lade index.html und den Ordner assets in dein GitHub-Repository hoch.
-3. Öffne im Repository Settings → Pages.
-4. Wähle Deploy from a branch, den Branch main und den Ordner /(root), dann Save.
+Diese Version enthält:
+- den Exportkopf „HONL · Wochenplanung“, „HONL“ und „Zugführerliste“ wie in der Seitenansicht
+- größere, kräftige Namen mit dezentem Goldglanz im heruntergeladenen PNG
+- hellere, klar abgegrenzte Tabellen für Mittags- und Abendzug
+- nur noch den Knopf „Bild herunterladen“
 
-Die Namen, Tagespläne und Wochenangaben bleiben im Browser gespeichert, in dem du den Plan bearbeitest. Mit „Bild herunterladen“ kannst du den fertigen Wochenplan als PNG speichern.
+Zum Aktualisieren deiner Website: Entpacke die ZIP und lade index.html sowie die beiden Dateien im Ordner assets in den Stammordner (/) des Branches main hoch. Bestätige mit Commit changes. GitHub Pages veröffentlicht danach die neue Version.
