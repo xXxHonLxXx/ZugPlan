@@ -25,7 +25,7 @@
       <label class="week-field year">Jahr<input id="yearInput" type="number" min="2020" max="2100" value="2026"></label>
       <button id="nextWeek" type="button" aria-label="Nächste Kalenderwoche">Woche weiter ›</button>
     </div>
-    <div class="controls"><button class="button" id="swapTrains" type="button">⇄ Zug 1 und Zug 2 tauschen</button><button class="button" id="swapVips" type="button">⇄ VIPs tauschen</button><button class="button primary" id="download" type="button">⬇ Bild herunterladen</button><a class="button" id="downloadFallback" hidden>Bild speichern</a></div>
+    <div class="controls"><button class="button" id="swapTrains" type="button">⇄ Zug 1 und Zug 2 tauschen</button><button class="button primary" id="download" type="button">⬇ Bild herunterladen</button><a class="button" id="downloadFallback" hidden>Bild speichern</a></div>
   </section>
   <p class="note">Namen über die Auswahlfelder eintragen. Die Einteilung wird für jede Kalenderwoche automatisch in diesem Browser gespeichert.</p>
 
@@ -111,7 +111,6 @@
   }
   $('addMember').addEventListener('submit',addMember);$('prevWeek').addEventListener('click',()=>shiftWeek(-1));$('nextWeek').addEventListener('click',()=>shiftWeek(1));weekInput.addEventListener('change',()=>{render();persist(`${weekTitle()} ausgewählt.`)});yearInput.addEventListener('change',()=>{render();persist(`${weekTitle()} ausgewählt.`)});$('rankScreenshot').addEventListener('change',event=>{rankScreenshotFile=event.target.files?.[0]||null;$('rankFileName').textContent=rankScreenshotFile?rankScreenshotFile.name:'Noch kein Screenshot ausgewählt';$('readRanks').disabled=!rankScreenshotFile;$('rankReview').hidden=true;$('rankStatus').textContent=rankScreenshotFile?'Bereit zum Auslesen.':'Lade einen Screenshot mit gut lesbarer Rangliste hoch. Erkannte Namen werden danach automatisch verteilt.';$('applyStatus').textContent=''});$('readRanks').addEventListener('click',readRankScreenshot);$('applyRanks').addEventListener('click',applyRankCorrections);
   $('swapTrains').addEventListener('click',()=>{const p=plan();[p.midday,p.evening]=[p.evening,p.midday];persist('Zug 1 und Zug 2 inklusive ihrer VIPs wurden getauscht.');renderSchedules()});
-  $('swapVips').addEventListener('click',()=>{const p=plan();for(let i=0;i<days.length;i++)[p.midday[i][1],p.evening[i][1]]=[p.evening[i][1],p.midday[i][1]];persist('Die VIPs zwischen Zug 1 und Zug 2 wurden getauscht.');renderSchedules()});
   const downloadButton=$('download'),layoutImage=$('layoutArt');downloadButton.disabled=true;
   const enableImageExport=()=>{downloadButton.disabled=false;saved.textContent='Vorlage bereit. Bild kann heruntergeladen werden.'};
   const failImageExport=()=>{downloadButton.disabled=true;saved.textContent='Die Bildvorlage konnte nicht geladen werden. Bitte lade die ZIP-Dateien inklusive assets-Ordner erneut hoch.'};
